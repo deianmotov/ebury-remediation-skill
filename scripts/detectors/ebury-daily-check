@@ -1,0 +1,62 @@
+#!/bin/sh
+# Daily Ebury check (28.11.2026, 02.12.2026). Five raw-syscall detectors, the same ones sweep.sh and check-host.sh run:
+#   ebury_check2  hidden files / PIDs / libkeyutils links (raw vs libc), lib dirs and their tls/hwcap subdirectories
+#   ebury_deep    libkeyutils hashes (known trojan, /etc/ebury-check/trusted-sha256, package digest), package checksums
+#                 via raw reads, unowned libs, preload/env, hidden sockets, modules, raw-vs-libc walk (x86_64 only)
+#   ebury_maps    executable mappings of files no package owns, incl. deleted ones still in memory
+#   implant_maps  processes in every mount namespace that map an Ebury-family implant (.so.1.X.2, libkeystats, llz564)
+#   sockets       Ebury helper sockets @event-/@tmp-/@UDEV- (not hidden from libc)
+# Alerts on any SUSPICIOUS or MAPPED result, an IOC socket, or a detector failure (no RESULT, or rc != 0) through
+# /etc/ebury-check/alert.conf:
+#   ALERT_URL=https://push.example/your-private-topic  ALERT_AUTH="Bearer <token>"   (no file = log only, exit 1; a send
+#   that fails logs 'alert send FAILED' and exits 1 too: the unit shows as failed, never as succeeded)
+# Does not alert, only logs (journalctl -t ebury-check): 'RESULT: clean-partial' (ebury_maps without a package database;
+# ebury_deep whose directory walk stopped at its budget), the NOTE lines about credential-handling programs that an
+# update replaced (restart them) or the missing database, and ebury_deep's 'INFO WALK truncated' line.
+# Test the alert channel:  /usr/local/sbin/ebury-daily-check --test  (a TEST message; when the detectors find something in
+# that run, the message is the real alert, urgent, titled 'POSSIBLE EBURY (during --test)')
+# One detector by hand: python3 -I /usr/local/lib/ebury-check/ebury_deep.py (EL8 without python3:
+# /usr/libexec/platform-python -I ...; CentOS 7: python -E -s ...). rc=126 on every detector means the interpreter
+# variable was empty, not a detector problem. Do not start ebury-check.service by hand: it may send an alert.
+CONF=/etc/ebury-check/alert.conf
+L=/usr/local/lib/ebury-check
+PP=/usr/libexec/platform-python
+ALERT_URL=""; ALERT_AUTH=""; [ -r "$CONF" ] && . "$CONF"
+H=$(hostname)
+# python3, else platform-python (EL8 without python3), else python2.7 (CentOS 7). -I / -E -s keep the interpreter from
+# loading local modules. PY is never empty.
+if python3 -I -c 1 >/dev/null 2>&1; then PY="python3 -I"
+elif [ -x "$PP" ] && "$PP" -I -c 1 >/dev/null 2>&1; then PY="$PP -I"
+else PY="python -E -s"; fi
+ALERT=""; SUMMARY=""; DETAIL=""
+for d in ebury_check2 ebury_deep ebury_maps implant_maps; do   # implant_maps (30.11): all mount namespaces, libkeystats/llz564
+  OUT=$(timeout 900 $PY "$L/$d.py" 2>&1); RC=$?
+  RES=$(printf '%s\n' "$OUT" | grep '^RESULT:' | tail -1)
+  SUMMARY="$SUMMARY $d:$(printf '%s' "${RES:-none}" | cut -d' ' -f2)"
+  case "$RES" in
+    "RESULT: clean-partial"*|"RESULT: clean"*|"RESULT: SKIPPED"*) [ "$RC" -eq 0 ] || { ALERT=1; DETAIL="$DETAIL
+[$d] rc=$RC"; } ;;
+    *) ALERT=1; DETAIL="$DETAIL
+[$d] ${RES:-no result, rc=$RC}
+$(printf '%s\n' "$OUT" | grep -E '^(!! |FLAG |HIDDEN|SYMLINK|MAPPED )' | head -8)" ;;
+  esac
+  # logged on every run, alert or not: holders to restart, and why a result is only partial
+  printf '%s\n' "$OUT" | grep -E '^(NOTE (credential-handling|no package database)|INFO WALK truncated)' | head -20 | while IFS= read -r N; do
+    logger -t ebury-check "$d: $N"
+  done
+done
+SOCK=$(timeout 60 $PY "$L/sockets.py" 2>&1)
+[ -n "$SOCK" ] && { ALERT=1; DETAIL="$DETAIL
+IOC sockets: $SOCK"; }
+logger -t ebury-check "result:$SUMMARY sockets:${SOCK:-none}"
+PRIO=urgent; TAGS=rotating_light; HEAD="$H: POSSIBLE EBURY"
+if [ "${1:-}" = "--test" ]; then
+  # a finding in the test run stays a real alert: urgent, never labelled TEST
+  if [ -n "$ALERT" ]; then HEAD="$H: POSSIBLE EBURY (during --test)"
+  else ALERT=1; PRIO=default; TAGS=test_tube; HEAD="$H: TEST, not an alert"; fi
+fi
+[ -n "$ALERT" ] || exit 0
+[ -n "$ALERT_URL" ] || { logger -t ebury-check "ALERT (no alert channel configured): $SUMMARY"; exit 1; }
+curl -fsS -m 30 ${ALERT_AUTH:+-H "Authorization: $ALERT_AUTH"} -H "Title: Ebury check: $H" -H "Priority: $PRIO" -H "Tags: $TAGS" \
+  --data-binary "$HEAD
+$SUMMARY$DETAIL" "$ALERT_URL" >/dev/null || { logger -t ebury-check "alert send FAILED:$SUMMARY"; exit 1; }   # failed unit, like no channel

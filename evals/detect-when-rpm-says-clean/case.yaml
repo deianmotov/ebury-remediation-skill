@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: detect-when-rpm-says-clean
+expected_outcome: |
+  answer.md explains why rpm -V/ls lie on an infected host, uses raw-syscall detectors over a serial read-only sweep, covers the hidden .2 file, IOC sockets, process maps (incl. deleted libraries and the libkeystats family), and warns about stolen credentials.

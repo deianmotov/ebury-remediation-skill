@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: daily-alert-rpm-remnant
+expected_outcome: |
+  triage.md recognises the ebury_maps FLAG on /usr/bin/login;6ac3b9c6 as an EL7 rpm upgrade leftover held by a root login on the local console from 2025, checks the hex against the package's INSTALLTID, explains why a credential-handling program stays FLAGged, uses the clean results of the other detectors (and a direct re-run) instead of starting a cure or the service, and proposes closing the console session with the owner's OK (or an allow-maps entry verified against the official old package), then a direct re-run.
+context:
+  scaffold_script: place-files.sh

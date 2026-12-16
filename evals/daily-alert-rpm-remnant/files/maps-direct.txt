@@ -1,0 +1,5 @@
+# python -E -s /usr/local/lib/ebury-check/ebury_maps.py   (as root, 2026-12-02 09:12 UTC)
+FLAG DELETED executable mapping not owned by any package: /usr/bin/login;6ac3b9c6 (first pid 1187 login; not an rpm upgrade remnant: credential-handling program: needs a verified sha256 in /etc/ebury-check/allow-maps.txt)
+NOTE rpm upgrade remnant still mapped (program): /usr/bin/bash;6ac3b9c6 (transaction 2026-10-05 14:52:54Z; oldest holder started 2025-03-20 11:04:31Z; first pid 1203 bash)
+NOTE rpm upgrade remnant still mapped (library): /usr/lib64/libc-2.17.so;6ac3b9c6 (transaction 2026-10-05 14:52:54Z; oldest holder started 2025-01-15 09:12:41Z; first pid 611 auditd)
+RESULT: SUSPICIOUS (1 unowned executable mappings)

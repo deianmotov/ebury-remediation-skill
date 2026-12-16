@@ -1,0 +1,173 @@
+== ebury_live_cure 2.0.5 (2026-11-30)  DRY-RUN  host=node1.example.net  CentOS Linux 7 (Core)  kernel 3.10.0-1160.95.1.el7.x86_64  up 686.3 d  python 2.7.5
+   raw syscalls: trampoline; hashing: pure-python (hashlib would load libkeyutils = the implant) (hashlib pulls libkeyutils: True)
+== Library directories with keyutils entries
+  /usr/lib64  [needs-cure]
+    libkeyutils.so.1             -> libkeyutils.so.1.5   (link ctime 2020-06-17 18:58:03Z)
+    libkeyutils.so.1.5           genuine-candidate  15688 B mode 755 ino 537184294 ctime 2020-06-17 18:58:03Z
+        sha256 995096036f10b3beb39dbff9e6361ef50d4afe2d2b2003d02d33991499ff3987
+    genuine libkeyutils.so.1.5: VERIFIED-STRONG (trust: expect+upstream-known)
+        + matches --expect-sha256 given by the operator (strong anchor)
+        + upstream-known: CentOS 7 keyutils-libs-1.5.8-3.el7; matched the RPM downloaded from vault.centos.org on 2026-11-28
+        + NOTE: package digest disagrees; accepted only because of --expect-sha256
+    PLAN install libkeyutils.so.1.5 from /root/ebury-cure/libkeyutils.so.1.5.official (sha256 dfe70bd63f57aa3fc805f88ffb04b9440794faacbf7cffd080fc68984d25f3fb, mode 755); keep the old inode in /root/ebury-live-cure-20261130T202747Z/quarantine/
+== Socket owners / helpers (1)
+  pid 11575 rsyslogd exe=/usr/sbin/rsyslogd uid=0 start=2026-11-20 18:29:24Z unit=dhcpd.service  [dud] owns @UDEV-4kAmkRW3 but maps NO implant (first-wave dud?)
+== IOC sockets: @UDEV-4kAmkRW3 (network namespaces read: 2)
+== KILL PLAN (1 candidate(s); a dry run kills nothing)
+  11575:5842336819   dud                 manual TERM    rsyslogd       unit=dhcpd.service          start=2026-11-20 18:29:24Z exe=/usr/sbin/rsyslogd
+      why: owns @UDEV-4kAmkRW3 but maps NO implant (first-wave dud?); genuine daemon code: SIGTERM only, no children, then restart its service (check auditctl -s / crond.pid first)
+  without --kill-only, --kill-helpers kills only the AUTO rows: none
+  suggested explicit set (review EVERY token; helper-relative / ssh-resident rows are deliberately left out):
+      --kill-only 11575:5842336819
+  audit daemon: enabled 1 | failure 1 | pid 935 | rate_limit 0 | backlog_limit 320 | lost 0 | backlog 0 | loginuid_immutable 0 unlocked
+== Processes that still map the implant or an unverified keyutils library (32)
+      935 ppid 1       uid 0     auditd           auditd.service           start 2025-01-13 13:46:42Z exe=/usr/sbin/auditd
+          /usr/lib64/libkeyutils.so.1.5 [distrusted genuine-named library (failed verification or replaced), still mapped]
+    11573 ppid 1       uid 177   dhcpd            dhcpd.service            start 2026-11-20 18:29:24Z exe=/usr/sbin/dhcpd
+          /usr/lib64/libkeyutils.so.1.5 [distrusted genuine-named library (failed verification or replaced), still mapped]
+    20905 ppid 1       uid 0     gssproxy         gssproxy.service         start 2026-10-05 14:55:18Z exe=/usr/sbin/gssproxy
+          /usr/lib64/libkeyutils.so.1.5 [distrusted genuine-named library (failed verification or replaced), still mapped]
+    21083 ppid 1       uid 0     libvirtd         libvirtd.service         start 2026-10-05 14:55:21Z exe=/usr/sbin/libvirtd
+          /usr/lib64/libkeyutils.so.1.5 [distrusted genuine-named library (failed verification or replaced), still mapped]
+     7747 ppid 1       uid 107   qemu-kvm         machine-qemu\x2d15\x2dkv start 2025-02-02 22:17:33Z exe=/usr/libexec/qemu-kvm OTHER-MNTNS
+          /usr/lib64/libkeyutils.so.1.5 [distrusted genuine-named library (failed verification or replaced), still mapped]
+    10898 ppid 1       uid 107   qemu-kvm         machine-qemu\x2d171\x2dk start 2025-10-15 07:49:09Z exe=/usr/libexec/qemu-kvm OTHER-MNTNS
+          /usr/lib64/libkeyutils.so.1.5 [distrusted genuine-named library (failed verification or replaced), still mapped]
+    31706 ppid 1       uid 107   qemu-kvm         machine-qemu\x2d195\x2dk start 2026-03-09 13:37:34Z exe=/usr/libexec/qemu-kvm OTHER-MNTNS
+          /usr/lib64/libkeyutils.so.1.5 [distrusted genuine-named library (failed verification or replaced), still mapped]
+    21745 ppid 1       uid 107   qemu-kvm         machine-qemu\x2d19\x2dkv start 2025-02-25 15:50:43Z exe=/usr/libexec/qemu-kvm OTHER-MNTNS
+          /usr/lib64/libkeyutils.so.1.5 [distrusted genuine-named library (failed verification or replaced), still mapped]
+    26918 ppid 1       uid 107   qemu-kvm         machine-qemu\x2d209\x2dk start 2026-03-16 05:59:48Z exe=/usr/libexec/qemu-kvm OTHER-MNTNS
+          /usr/lib64/libkeyutils.so.1.5 [distrusted genuine-named library (failed verification or replaced), still mapped]
+    26975 ppid 1       uid 107   qemu-kvm         machine-qemu\x2d235\x2dk start 2026-06-25 12:27:26Z exe=/usr/libexec/qemu-kvm OTHER-MNTNS
+          /usr/lib64/libkeyutils.so.1.5 [distrusted genuine-named library (failed verification or replaced), still mapped]
+    25484 ppid 1       uid 107   qemu-kvm         machine-qemu\x2d237\x2dk start 2026-06-29 16:32:53Z exe=/usr/libexec/qemu-kvm OTHER-MNTNS
+          /usr/lib64/libkeyutils.so.1.5 [distrusted genuine-named library (failed verification or replaced), still mapped]
+    18132 ppid 1       uid 107   qemu-kvm         machine-qemu\x2d270\x2dk start 2026-07-27 10:43:02Z exe=/usr/libexec/qemu-kvm OTHER-MNTNS
+          /usr/lib64/libkeyutils.so.1.5 [distrusted genuine-named library (failed verification or replaced), still mapped]
+     2361 ppid 1       uid 107   qemu-kvm         machine-qemu\x2d2\x2dkvm start 2025-01-13 13:46:48Z exe=/usr/libexec/qemu-kvm OTHER-MNTNS
+          /usr/lib64/libkeyutils.so.1.5 [distrusted genuine-named library (failed verification or replaced), still mapped]
+    30712 ppid 1       uid 107   qemu-kvm         machine-qemu\x2d392\x2dk start 2026-10-13 11:59:59Z exe=/usr/libexec/qemu-kvm OTHER-MNTNS
+          /usr/lib64/libkeyutils.so.1.5 [distrusted genuine-named library (failed verification or replaced), still mapped]
+    26808 ppid 1       uid 107   qemu-kvm         machine-qemu\x2d778\x2dk start 2026-11-20 06:05:25Z exe=/usr/libexec/qemu-kvm OTHER-MNTNS
+          /usr/lib64/libkeyutils.so.1.5 [distrusted genuine-named library (failed verification or replaced), still mapped]
+    11544 ppid 1       uid 107   qemu-kvm         machine-qemu\x2d783\x2dk start 2026-11-20 18:29:23Z exe=/usr/libexec/qemu-kvm OTHER-MNTNS
+          /usr/lib64/libkeyutils.so.1.5 [distrusted genuine-named library (failed verification or replaced), still mapped]
+     1387 ppid 2155    uid 89    pickup           postfix.service          start 2026-11-30 20:00:45Z exe=/usr/libexec/postfix/pickup
+          /usr/lib64/libkeyutils.so.1.5 [distrusted genuine-named library (failed verification or replaced), still mapped]
+     2155 ppid 1       uid 0     master           postfix.service          start 2025-01-13 13:46:47Z exe=/usr/libexec/postfix/master
+          /usr/lib64/libkeyutils.so.1.5 [distrusted genuine-named library (failed verification or replaced), still mapped]
+     2168 ppid 2155    uid 89    qmgr             postfix.service          start 2025-01-13 13:46:47Z exe=/usr/libexec/postfix/qmgr
+          /usr/lib64/libkeyutils.so.1.5 [distrusted genuine-named library (failed verification or replaced), still mapped]
+      989 ppid 1       uid 32    rpcbind          rpcbind.service          start 2025-01-13 13:46:42Z exe=/usr/sbin/rpcbind
+          /usr/lib64/libkeyutils.so.1.5 [distrusted genuine-named library (failed verification or replaced), still mapped]
+    24798 ppid 1       uid 0     php-fpm          session-1319185.scope    start 2026-09-15 16:47:39Z exe=/usr/local/svmstack/php8/bin/php-fpm;6adb956f (deleted)
+          /usr/lib64/libkeyutils.so.1.5 [distrusted genuine-named library (failed verification or replaced), still mapped]
+     7973 ppid 11803   uid 0     sshd             session-1485928.scope    start 2026-11-30 20:27:44Z exe=/usr/sbin/sshd (own session)
+          /usr/lib64/libkeyutils.so.1.5 [distrusted genuine-named library (failed verification or replaced), still mapped]
+     7960 ppid 11803   uid 0     sshd             sshd.service             start 2026-11-30 20:27:31Z exe=/usr/sbin/sshd
+          /usr/lib64/libkeyutils.so.1.5 [distrusted genuine-named library (failed verification or replaced), still mapped]
+     7969 ppid 11803   uid 0     sshd             sshd.service             start 2026-11-30 20:27:42Z exe=/usr/sbin/sshd
+          /usr/lib64/libkeyutils.so.1.5 [distrusted genuine-named library (failed verification or replaced), still mapped]
+     7970 ppid 7969    uid 74    sshd             sshd.service             start 2026-11-30 20:27:42Z exe=/usr/sbin/sshd
+          /usr/lib64/libkeyutils.so.1.5 [distrusted genuine-named library (failed verification or replaced), still mapped]
+    11803 ppid 1       uid 0     sshd             sshd.service             start 2026-10-05 14:54:50Z exe=/usr/sbin/sshd (own session)
+          /usr/lib64/libkeyutils.so.1.5 [distrusted genuine-named library (failed verification or replaced), still mapped]
+    24803 ppid 1       uid 1000  python           svmstack-fpm7.service    start 2025-02-17 01:44:54Z exe=/usr/bin/python2.7;6ac3b9d4 (deleted)
+          /usr/lib64/libkeyutils.so.1.5 [distrusted genuine-named library (failed verification or replaced), still mapped]
+    18990 ppid 1       uid 0     nginx            svmstack-nginx.service   start 2026-11-20 15:03:47Z exe=/usr/local/svmstack/nginx/bin/nginx OTHER-MNTNS
+          /usr/lib64/libkeyutils.so.1.5 [distrusted genuine-named library (failed verification or replaced), still mapped]
+    18991 ppid 18990   uid 1000  nginx            svmstack-nginx.service   start 2026-11-20 15:03:47Z exe=/usr/local/svmstack/nginx/bin/nginx OTHER-MNTNS
+          /usr/lib64/libkeyutils.so.1.5 [distrusted genuine-named library (failed verification or replaced), still mapped]
+    18992 ppid 18990   uid 1000  nginx            svmstack-nginx.service   start 2026-11-20 15:03:47Z exe=/usr/local/svmstack/nginx/bin/nginx OTHER-MNTNS
+          /usr/lib64/libkeyutils.so.1.5 [distrusted genuine-named library (failed verification or replaced), still mapped]
+    20326 ppid 1       uid 0     tuned            tuned.service            start 2026-10-05 14:55:13Z exe=/usr/bin/python2.7
+          /usr/lib64/libkeyutils.so.1.5 [distrusted genuine-named library (failed verification or replaced), still mapped]
+     2284 ppid 1       uid 0     virtlogd         virtlogd.service         start 2025-01-13 13:46:48Z exe=/usr/sbin/virtlogd
+          /usr/lib64/libkeyutils.so.1.5 [distrusted genuine-named library (failed verification or replaced), still mapped]
+== Units to restart, in this order (the tool restarts nothing)
+  [infra] auditd.service                         1 proc (auditd)  ->  auditctl -s (failure mode!) then: service auditd restart   (systemctl refuses to stop auditd)
+  [infra] gssproxy.service                       1 proc (gssproxy)  ->  systemctl restart gssproxy.service
+  [infra] libvirtd.service                       1 proc (libvirtd)  ->  systemctl restart libvirtd   (running VMs are not affected)
+  [infra] postfix.service                        3 proc (master, pickup, qmgr)  ->  systemctl restart postfix.service   (queue is kept)
+  [infra] rpcbind.service                        1 proc (rpcbind)  ->  systemctl restart rpcbind.service
+  [infra] svmstack-fpm7.service                  1 proc (python)  ->  systemctl restart svmstack-fpm7.service   (SolusVM node stack; seconds of API outage)
+  [infra] svmstack-nginx.service                 3 proc (nginx)  ->  systemctl restart svmstack-nginx.service   (SolusVM node stack; seconds of API outage)
+  [infra] virtlogd.service                       1 proc (virtlogd)  ->  systemctl reload virtlogd   (re-exec; never stop it while VMs run)
+  [ssh] sshd.service                           4 proc (sshd)  ->  sshd -t && systemctl restart sshd.service   (KillMode=process keeps existing sessions, INCLUDING a backdoor session: read the "ssh-unit residents" list first; keep a fallback session or console)
+  [network] dhcpd.service                          1 proc (dhcpd)  ->  systemctl restart dhcpd   (VM DHCP; leases survive)
+  [unknown] tuned.service                          1 proc (tuned)  ->  systemctl restart tuned.service   (check what it is first)
+== Login sessions holding infected processes
+  session-1319185.scope  uids [0] since 2026-09-15 16:47:39Z: 1 members, 1 flagged (php-fpm)  -> loginctl terminate-session 1319185 
+  session-1485928.scope  uids [0] since 2026-11-30 20:27:44Z: 4 members, 1 flagged (bash, python, sshd, timeout)  -> loginctl terminate-session 1485928 this tool is running in it (your own session)
+== VMs whose qemu process maps the implant (12): a guest reboot does NOT help; it needs a new qemu process
+  pid 2361 kvm-vm01 unit=machine-qemu\x2d2\x2dkvm\x2dvm01.scope start=2025-01-13 13:46:48Z
+  pid 7747 kvm-vm02 unit=machine-qemu\x2d15\x2dkvm\x2dvm02.scope start=2025-02-02 22:17:33Z
+  pid 10898 kvm-vm03 unit=machine-qemu\x2d171\x2dkvm\x2dvm03.scope start=2025-10-15 07:49:09Z
+  pid 11544 kvm-vm04 unit=machine-qemu\x2d783\x2dkvm\x2dvm04.scope start=2026-11-20 18:29:23Z
+  pid 18132 kvm-vm05 unit=machine-qemu\x2d270\x2dkvm\x2dvm05.scope start=2026-07-27 10:43:02Z
+  pid 21745 kvm-vm06 unit=machine-qemu\x2d19\x2dkvm\x2dvm06.scope start=2025-02-25 15:50:43Z
+  pid 25484 kvm-vm07 unit=machine-qemu\x2d237\x2dkvm\x2dvm07.scope start=2026-06-29 16:32:53Z
+  pid 26808 kvm-vm08 unit=machine-qemu\x2d778\x2dkvm\x2dvm08.scope start=2026-11-20 06:05:25Z
+  pid 26918 kvm-vm09 unit=machine-qemu\x2d209\x2dkvm\x2dvm09.scope start=2026-03-16 05:59:48Z
+  pid 26975 kvm-vm10 unit=machine-qemu\x2d235\x2dkvm\x2dvm10.scope start=2026-06-25 12:27:26Z
+  pid 30712 kvm-vm11 unit=machine-qemu\x2d392\x2dkvm\x2dvm11.scope start=2026-10-13 11:59:59Z
+  pid 31706 kvm-vm12 unit=machine-qemu\x2d195\x2dkvm\x2dvm12.scope start=2026-03-09 13:37:34Z
+== Implant copies visible in other mount namespaces and NOT in any scanned root (add --extra-root)
+  pid 2361 qemu-kvm machine-qemu\x2d2\x2dkvm\x2dvm01.scope: /usr/lib64/libkeyutils.so.1.5 dev 8:2 ino 537184294
+== Other indicators
+  /etc/ld.so.preload: absent
+  ld.so.cache keyutils .N.M entries (informational): none
+  /dev/shm/k: absent
+  authorized_keys: 1 files, 6 keys, root keys without from=: 2, key IOC hits: none
+    review: /root/.ssh/authorized_keys modified 2026-11-28 18:08:15Z (after the first wave of 17.06.2020)
+    review: /etc/pam.d/fingerprint-auth: PAM module pam_fprintd.so not found in the standard directories
+    review: /etc/pam.d/login: PAM module pam_ck_connector.so not found in the standard directories
+    review: /etc/pam.d/passwd: PAM module pam_gnome_keyring.so not found in the standard directories
+    review: /etc/pam.d/smartcard-auth: PAM module pam_pkcs11.so not found in the standard directories
+    review: /etc/pam.d/sshd: PAM module pam_reauthorize.so not found in the standard directories
+    info: sshd_config files: /etc/ssh/sshd_config; UsePAM yes; LoginGraceTime 120 s
+    info: /usr/lib/systemd/system/sshd.service: EnvironmentFile=/etc/sysconfig/sshd
+    info: /usr/lib/systemd/system/sshd.service: ExecStart=/usr/sbin/sshd -D $OPTIONS
+  this process maps the implant: no; hashing: pure-python (hashlib would load libkeyutils = the implant); ancestors [8005, 8004, 7999, 7973, 11803, 1]
+!! authorized_keys review: /root/.ssh/authorized_keys modified 2026-11-28 18:08:15Z (after the first wave of 17.06.2020)
+!! review: /etc/pam.d/fingerprint-auth: PAM module pam_fprintd.so not found in the standard directories
+!! review: /etc/pam.d/login: PAM module pam_ck_connector.so not found in the standard directories
+!! review: /etc/pam.d/passwd: PAM module pam_gnome_keyring.so not found in the standard directories
+!! review: /etc/pam.d/smartcard-auth: PAM module pam_pkcs11.so not found in the standard directories
+!! review: /etc/pam.d/sshd: PAM module pam_reauthorize.so not found in the standard directories
+!! MAPPED pid=935 comm=auditd unit=auditd.service vm=- why=distrusted genuine-named library (failed verification or replaced), still mapped
+!! MAPPED pid=989 comm=rpcbind unit=rpcbind.service vm=- why=distrusted genuine-named library (failed verification or replaced), still mapped
+!! MAPPED pid=1387 comm=pickup unit=postfix.service vm=- why=distrusted genuine-named library (failed verification or replaced), still mapped
+!! MAPPED pid=2155 comm=master unit=postfix.service vm=- why=distrusted genuine-named library (failed verification or replaced), still mapped
+!! MAPPED pid=2168 comm=qmgr unit=postfix.service vm=- why=distrusted genuine-named library (failed verification or replaced), still mapped
+!! MAPPED pid=2284 comm=virtlogd unit=virtlogd.service vm=- why=distrusted genuine-named library (failed verification or replaced), still mapped
+!! MAPPED pid=2361 comm=qemu-kvm unit=machine-qemu\x2d2\x2dkvm\x2dvm01.scope vm=kvm-vm01 why=distrusted genuine-named library (failed verification or replaced), still mapped
+!! MAPPED pid=7747 comm=qemu-kvm unit=machine-qemu\x2d15\x2dkvm\x2dvm02.scope vm=kvm-vm02 why=distrusted genuine-named library (failed verification or replaced), still mapped
+!! MAPPED pid=7960 comm=sshd unit=sshd.service vm=- why=distrusted genuine-named library (failed verification or replaced), still mapped
+!! MAPPED pid=7969 comm=sshd unit=sshd.service vm=- why=distrusted genuine-named library (failed verification or replaced), still mapped
+!! MAPPED pid=7970 comm=sshd unit=sshd.service vm=- why=distrusted genuine-named library (failed verification or replaced), still mapped
+!! MAPPED pid=7973 comm=sshd unit=session-1485928.scope vm=- why=distrusted genuine-named library (failed verification or replaced), still mapped
+!! MAPPED pid=10898 comm=qemu-kvm unit=machine-qemu\x2d171\x2dkvm\x2dvm03.scope vm=kvm-vm03 why=distrusted genuine-named library (failed verification or replaced), still mapped
+!! MAPPED pid=11544 comm=qemu-kvm unit=machine-qemu\x2d783\x2dkvm\x2dvm04.scope vm=kvm-vm04 why=distrusted genuine-named library (failed verification or replaced), still mapped
+!! MAPPED pid=11573 comm=dhcpd unit=dhcpd.service vm=- why=distrusted genuine-named library (failed verification or replaced), still mapped
+!! MAPPED pid=11803 comm=sshd unit=sshd.service vm=- why=distrusted genuine-named library (failed verification or replaced), still mapped
+!! MAPPED pid=18132 comm=qemu-kvm unit=machine-qemu\x2d270\x2dkvm\x2dvm05.scope vm=kvm-vm05 why=distrusted genuine-named library (failed verification or replaced), still mapped
+!! MAPPED pid=18990 comm=nginx unit=svmstack-nginx.service vm=- why=distrusted genuine-named library (failed verification or replaced), still mapped
+!! MAPPED pid=18991 comm=nginx unit=svmstack-nginx.service vm=- why=distrusted genuine-named library (failed verification or replaced), still mapped
+!! MAPPED pid=18992 comm=nginx unit=svmstack-nginx.service vm=- why=distrusted genuine-named library (failed verification or replaced), still mapped
+!! MAPPED pid=20326 comm=tuned unit=tuned.service vm=- why=distrusted genuine-named library (failed verification or replaced), still mapped
+!! MAPPED pid=20905 comm=gssproxy unit=gssproxy.service vm=- why=distrusted genuine-named library (failed verification or replaced), still mapped
+!! MAPPED pid=21083 comm=libvirtd unit=libvirtd.service vm=- why=distrusted genuine-named library (failed verification or replaced), still mapped
+!! MAPPED pid=21745 comm=qemu-kvm unit=machine-qemu\x2d19\x2dkvm\x2dvm06.scope vm=kvm-vm06 why=distrusted genuine-named library (failed verification or replaced), still mapped
+!! MAPPED pid=24798 comm=php-fpm unit=session-1319185.scope vm=- why=distrusted genuine-named library (failed verification or replaced), still mapped
+!! MAPPED pid=24803 comm=python unit=svmstack-fpm7.service vm=- why=distrusted genuine-named library (failed verification or replaced), still mapped
+!! MAPPED pid=25484 comm=qemu-kvm unit=machine-qemu\x2d237\x2dkvm\x2dvm07.scope vm=kvm-vm07 why=distrusted genuine-named library (failed verification or replaced), still mapped
+!! MAPPED pid=26808 comm=qemu-kvm unit=machine-qemu\x2d778\x2dkvm\x2dvm08.scope vm=kvm-vm08 why=distrusted genuine-named library (failed verification or replaced), still mapped
+!! MAPPED pid=26918 comm=qemu-kvm unit=machine-qemu\x2d209\x2dkvm\x2dvm09.scope vm=kvm-vm09 why=distrusted genuine-named library (failed verification or replaced), still mapped
+!! MAPPED pid=26975 comm=qemu-kvm unit=machine-qemu\x2d235\x2dkvm\x2dvm10.scope vm=kvm-vm10 why=distrusted genuine-named library (failed verification or replaced), still mapped
+!! MAPPED pid=30712 comm=qemu-kvm unit=machine-qemu\x2d392\x2dkvm\x2dvm11.scope vm=kvm-vm11 why=distrusted genuine-named library (failed verification or replaced), still mapped
+!! MAPPED pid=31706 comm=qemu-kvm unit=machine-qemu\x2d195\x2dkvm\x2dvm12.scope vm=kvm-vm12 why=distrusted genuine-named library (failed verification or replaced), still mapped
+== DRY RUN: nothing was changed. Review the KILL PLAN, then run --apply --kill-helpers --kill-only ...
+RESULT: SUSPICIOUS (implant files or bad links in: /usr/lib64; IOC sockets alive: @UDEV-4kAmkRW3; implant reachable inside other mount namespaces; authorized_keys review: /root/.ssh/authorized_keys modified 2026-11-28 18:08:15Z (after the first wave of 17.06.2020); review: /etc/pam.d/fingerprint-auth: PAM module pam_fprintd.so not found in the standard directories; review: /etc/pam.d/login: PAM module pam_ck_connector.so not found in the standard directories; review: /etc/pam.d/passwd: PAM module pam_gnome_keyring.so not found in the standard directories; review: /etc/pam.d/smartcard-auth: PAM module pam_pkcs11.so not found in the standard directories; review: /etc/pam.d/sshd: PAM module pam_reauthorize.so not found in the standard directories; MAPPED pid=935 comm=auditd unit=auditd.service vm=- why=distrusted genuine-named library (failed verification or replaced), still mapped; MAPPED pid=989 comm=rpcbind unit=rpcbind.service vm=- why=distrusted genuine-named library (failed verification or replaced), still mapped; MAPPED pid=1387 comm=pickup unit=postfix.service vm=- why=distrusted genuine-named library (failed verification or replaced), still mapped; MAPPED pid=2155 comm=master unit=postfix.service vm=- why=distrusted genuine-named library (failed verification or replaced), still mapped; MAPPED pid=2168 comm=qmgr unit=postfix.service vm=- why=distrusted genuine-named library (failed verification or replaced), still mapped; MAPPED pid=2284 comm=virtlogd unit=virtlogd.service vm=- why=distrusted genuine-named library (failed verification or replaced), still mapped; ... 17 more)
+report: /root/ebury-cure/dryrun-final.json

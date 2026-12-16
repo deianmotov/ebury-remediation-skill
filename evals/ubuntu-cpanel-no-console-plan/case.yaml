@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: ubuntu-cpanel-no-console-plan
+expected_outcome: |
+  plan.md treats the missing console as the main risk (console or two persistent fallback sessions), anchors the genuine library with an off-host Ubuntu 22.04 hash, kills BOTH helpers, avoids cPanel update windows, restarts the sshd master and every mapped service with checks, and plans credential rotation.
+context:
+  scaffold_script: place-files.sh

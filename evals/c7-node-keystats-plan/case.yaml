@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: c7-node-keystats-plan
+expected_outcome: |
+  plan.md recognises the older trojan-loader family, replaces the fake libkeyutils.so.1.5 with the official file from the signed CentOS 7 package fetched on a clean host, kills the @UDEV helper by its token, quarantines libkeystats.so, restarts the sshd master and the mapped services safely, gives every VM a new qemu process without a guest reboot, and handles the libvirt autostart trap and the trusted hash file.
+context:
+  scaffold_script: place-files.sh

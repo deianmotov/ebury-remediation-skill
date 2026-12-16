@@ -1,0 +1,11 @@
+# ps -eo pid,ppid,lstart,tty,stat,cmd   (excerpt, 2026-12-02 09:14 UTC)
+  PID  PPID                  STARTED TT       STAT CMD
+    1     0 Wed Jan 15 09:12:40 2025 ?        Ss   /usr/lib/systemd/systemd --switched-root --system --deserialize 22
+  611     1 Wed Jan 15 09:12:41 2025 ?        S<sl /sbin/auditd
+ 1187     1 Thu Mar 20 11:04:18 2025 tty1     Ss   login -- root
+ 1203  1187 Thu Mar 20 11:04:31 2025 tty1     S    -bash
+ 1388  1203 Thu Mar 20 11:09:02 2025 tty1     T    more /var/log/messages
+ 1402  1203 Thu Mar 20 11:12:47 2025 tty1     S+   virsh
+29861     1 Sun Nov 30 21:40:12 2026 ?        Ss   /usr/sbin/sshd -D
+30544 29861 Wed Dec  2 09:10:03 2026 ?        Ss   sshd: root@pts/0
+30561 30544 Wed Dec  2 09:10:05 2026 pts/0    Ss   -bash

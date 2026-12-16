@@ -1,0 +1,8 @@
+[Unit]
+Description=Daily Ebury rootkit check (alert channel: /etc/ebury-check/alert.conf)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/ebury-daily-check
+Nice=10
+IOSchedulingClass=idle

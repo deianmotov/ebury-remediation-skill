@@ -1,0 +1,8 @@
+Title: Ebury check: dns1.example.net
+Priority: urgent
+Tags: rotating_light
+
+dns1.example.net: POSSIBLE EBURY
+ ebury_check2:clean ebury_deep:clean ebury_maps:SUSPICIOUS implant_maps:clean
+[ebury_maps] RESULT: SUSPICIOUS (1 unowned executable mappings)
+FLAG DELETED executable mapping not owned by any package: /usr/bin/login;6ac3b9c6 (first pid 1187 login; not an rpm upgrade remnant: credential-handling program: needs a verified sha256 in /etc/ebury-check/allow-maps.txt)
